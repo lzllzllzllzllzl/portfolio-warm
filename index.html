@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林至立 · AI增长与策略产品</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4eede;
+    --bg-warm: #ede4cf;
+    --bg-card: #e8ddc6;
+    --bg-cream: #faf5e7;
+    --ink: #2a2118;
+    --ink-soft: #5a4a36;
+    --ink-muted: #8a7a62;
+    --accent: #c8792a;
+    --accent-soft: #d98f45;
+    --accent-pale: #e8c39a;
+    --line: #cdbb9a;
+    --line-soft: #e0d3b6;
+    --serif: "Fraunces", "Noto Serif SC", "Songti SC", Georgia, serif;
+    --sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  ::selection { background: var(--accent-pale); color: var(--ink); }
+
+  a { color: var(--accent); text-decoration: none; }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 56px;
+    background: rgba(244, 238, 222, 0.88);
+    backdrop-filter: saturate(1.1) blur(8px);
+    -webkit-backdrop-filter: saturate(1.1) blur(8px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 14px;
+    font-family: var(--serif); font-weight: 800; font-size: 22px;
+    color: var(--ink); letter-spacing: -0.01em;
+  }
+  .nav-brand .zc {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--ink); color: var(--bg);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 18px; letter-spacing: 0;
+    font-family: var(--serif); font-weight: 800;
+  }
+  .nav-links { display: flex; gap: 38px; align-items: center; }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--ink-soft);
+    letter-spacing: 0.01em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    display: inline-block; padding: 9px 18px;
+    border: 1px solid var(--ink); border-radius: 999px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+    color: var(--ink); transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--ink); color: var(--bg); }
+
+  /* ── LAYOUT ── */
+  .section { padding: 96px 56px; }
+  .section-tight { padding: 72px 56px; }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .container-narrow { max-width: 980px; margin: 0 auto; }
+
+  /* ── LABELS / KICKERS ── */
+  .kicker {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+  }
+  .kicker-muted { color: var(--ink-muted); }
+  .num-tag {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.18em; color: var(--accent);
+  }
+
+  /* ── HERO ── */
+  .hero { padding: 120px 56px 100px; }
+  .hero-inner { max-width: 1280px; margin: 0 auto; }
+  .hero-kicker { margin-bottom: 22px; }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: clamp(56px, 7.2vw, 128px);
+    line-height: 0.94;
+    letter-spacing: -0.032em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: italic; font-weight: 400;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .hero-lede {
+    font-size: clamp(17px, 1.25vw, 21px);
+    color: var(--ink-soft);
+    max-width: 720px;
+    margin-bottom: 38px;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    display: flex; gap: 42px; flex-wrap: wrap;
+    padding-top: 24px; margin-bottom: 32px;
+    border-top: 1px solid var(--line);
+    max-width: 720px;
+  }
+  .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .hero-meta-item .lbl {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .hero-meta-item .val { font-size: 15px; color: var(--ink); font-weight: 500; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 26px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.01em;
+    transition: all 0.25s; cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { background: var(--accent); color: var(--ink); }
+  .btn-ghost { background: transparent; border: 1px solid var(--ink); color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+  .btn-pill {
+    display: inline-block; padding: 6px 14px;
+    border: 1px solid var(--ink); border-radius: 999px;
+    font-size: 12px; font-weight: 500; color: var(--ink);
+    font-family: var(--mono); letter-spacing: 0.04em;
+  }
+
+  /* ── ACADEMIC ── */
+  .academic {
+    background: var(--bg-warm);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .academic-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .academic h2 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 3vw, 52px);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink); margin: 16px 0 22px;
+  }
+  .academic h2 em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .academic p { color: var(--ink-soft); font-size: 16px; line-height: 1.65; margin-bottom: 14px; }
+  .academic .highlights {
+    margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px;
+  }
+  .academic .hl-item {
+    border-top: 1px solid var(--line); padding-top: 14px;
+  }
+  .academic .hl-item .yr {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 4px;
+  }
+  .academic .hl-item .tx { font-size: 14px; color: var(--ink); line-height: 1.5; }
+
+  /* ── ABILITIES ── */
+  .abilities { max-width: 1180px; margin: 0 auto; }
+  .abilities-header { display: flex; align-items: baseline; gap: 22px; margin-bottom: 48px; }
+  .abilities-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 2.6vw, 40px);
+    font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+    line-height: 1.1;
+  }
+  .abilities-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  }
+  .ability-card {
+    padding: 28px 28px 32px 0;
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .ability-card:last-child { border-right: none; padding-right: 0; padding-left: 28px; }
+  .ability-card:nth-child(2) { padding-left: 28px; }
+  .ability-card .ac-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--bg-warm); border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 14px; color: var(--accent); font-weight: 600;
+  }
+  .ability-card h3 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 3.6vw, 64px);
+    font-weight: 800; line-height: 0.95; letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .ability-card h3 em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .ability-card h4 {
+    font-family: var(--serif);
+    font-size: 22px; font-weight: 700; letter-spacing: -0.01em;
+    color: var(--ink); line-height: 1.15;
+  }
+  .ability-card .sub {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-muted); line-height: 1.4;
+  }
+  .ability-card p { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+
+  /* ── CASE (JD) ── */
+  .case { background: var(--bg-warm); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .case-inner { max-width: 1180px; margin: 0 auto; }
+  .case-head {
+    display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 80px;
+    align-items: start; margin-bottom: 56px;
+  }
+  .case-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 4vw, 72px);
+    font-weight: 700; line-height: 1; letter-spacing: -0.025em;
+    color: var(--ink); margin-top: 16px;
+  }
+  .case-head h2 em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .case-head p { color: var(--ink-soft); font-size: 16px; line-height: 1.65; margin-bottom: 16px; }
+  .case-steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 56px; }
+  .case-step {
+    display: grid; grid-template-columns: 90px 96px 1fr;
+    gap: 0; align-items: start; padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+  .case-step:last-child { border-bottom: 1px solid var(--line); }
+  .case-step .step-num {
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: 0.14em; color: var(--accent);
+    padding-top: 6px;
+  }
+  .case-step .step-label {
+    font-family: var(--serif); font-size: 22px; font-weight: 700;
+    letter-spacing: -0.01em; color: var(--ink); line-height: 1.2;
+    padding-right: 32px;
+  }
+  .step-content { display: flex; flex-direction: column; gap: 12px; }
+  .step-content p { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+  .step-findings {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px;
+    background: var(--bg); padding: 22px;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  .step-findings .fd {
+    border-top: solid var(--accent); border-top-width: 2px;
+    padding-top: 12px;
+  }
+  .step-findings .fd .lb {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+  }
+  .step-findings .fd .big {
+    font-family: var(--serif); font-size: 32px; font-weight: 800;
+    letter-spacing: -0.02em; color: var(--ink); line-height: 1;
+  }
+  .step-findings .fd .de { font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+  .step-actions {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  .step-actions .ac {
+    padding: 18px;
+    border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg);
+  }
+  .step-actions .ac .lb {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  .step-actions .ac .ti {
+    font-family: var(--serif); font-size: 20px; font-weight: 700;
+    letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; margin-bottom: 8px;
+  }
+  .step-actions .ac.de-accent { border-color: var(--accent); background: rgba(200,121,42,0.05); }
+  .step-actions .ac p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+  .step-compare {
+    display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 18px;
+    align-items: stretch;
+  }
+  .step-compare .cmp {
+    padding: 22px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg); display: flex; flex-direction: column; gap: 14px;
+  }
+  .step-compare .cmp .lb {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-muted);
+  }
+  .step-compare .cmp .lb-accent { color: var(--accent); }
+  .step-compare .cmp.de-pipeline {
+    background: rgba(200,121,42,0.05);
+    border-color: var(--accent);
+    align-items: center; justify-content: center; text-align: center;
+    gap: 14px;
+  }
+  .step-compare .cmp ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .step-compare .cmp ul li {
+    font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;
+    padding-left: 16px; position: relative;
+  }
+  .step-compare .cmp ul li::before {
+    content: ""; position: absolute; left: 0; top: 9px;
+    width: 6px; height: 2px; background: var(--accent);
+  }
+  .pipeline-flow {
+    display: flex; align-items: center; gap: 0; flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pipeline-flow .pip {
+    padding: 6px 14px; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 4px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+    color: var(--ink); font-weight: 500;
+  }
+  .pipeline-flow .pip-sep {
+    color: var(--ink-muted); font-family: var(--mono); font-size: 12px; padding: 0 4px;
+  }
+
+  /* ── RESULTS ── */
+  .results-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .result-cell {
+    padding: 36px 36px 36px 0;
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .result-cell:nth-child(2) { padding: 36px; }
+  .result-cell:last-child { border-right: none; padding-right: 0; padding-left: 36px; }
+  .result-cell .num {
+    font-family: var(--serif);
+    font-size: clamp(48px, 4.6vw, 88px);
+    font-weight: 800; line-height: 1; letter-spacing: -0.025em;
+    color: var(--accent);
+  }
+  .result-cell .num em {
+    font-style: normal; font-family: var(--serif);
+    font-style: italic; font-weight: 400;
+  }
+  .result-cell .cap {
+    font-size: 15px; color: var(--ink); font-weight: 500;
+  }
+  .result-cell .desc { font-size: 13px; color: var(--ink-muted); line-height: 1.45; }
+
+  /* ── TIMELINE (INTERNSHIPS) ── */
+  .tl { max-width: 1180px; margin: 0 auto; }
+  .tl-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 56px; flex-wrap: wrap; gap: 32px; }
+  .tl-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 4vw, 68px);
+    font-weight: 700; line-height: 1; letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .tl-head h2 em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .tl-head p { max-width: 440px; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+  .tl-list { display: flex; flex-direction: column; gap: 0; }
+  .tl-row {
+    display: grid; grid-template-columns: 180px 80px 1fr;
+    gap: 0; align-items: start; padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+  .tl-row:last-child { border-bottom: 1px solid var(--line); }
+  .tl-year {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em;
+    color: var(--accent); padding-top: 4px;
+  }
+  .tl-where {
+    font-family: var(--serif); font-size: 22px; font-weight: 700;
+    letter-spacing: -0.01em; color: var(--ink); line-height: 1.15;
+    padding-right: 48px;
+  }
+  .tl-where .sub { display: block; font-family: var(--sans); font-size: 13px; color: var(--ink-muted); font-weight: 400; margin-top: 4px; letter-spacing: 0; }
+  .tl-what { display: flex; flex-direction: column; gap: 8px; }
+  .tl-what .ti { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .tl-what .de { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .tl-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .tl-tags .tg {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-muted);
+    border: 1px solid var(--line); padding: 3px 10px; border-radius: 4px;
+  }
+
+  /* ── SKILLS ── */
+  .skills { background: var(--bg-warm); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .skills-inner { max-width: 1180px; margin: 0 auto; }
+  .skills-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 56px; flex-wrap: wrap; gap: 32px; }
+  .skills-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 4vw, 68px);
+    font-weight: 700; line-height: 1; letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .skills-head h2 em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .skills-head p { max-width: 460px; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px 80px;
+  }
+  .skill-cat { display: flex; flex-direction: column; gap: 22px; }
+  .skill-cat h4 {
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .skill-cat h3 {
+    font-family: var(--serif);
+    font-size: clamp(26px, 2vw, 34px);
+    font-weight: 700; letter-spacing: -0.015em;
+    color: var(--ink); line-height: 1.15;
+  }
+  .skill-group { display: flex; flex-direction: column; gap: 14px; }
+  .skill-row .skill-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .skill-row .skill-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .skill-row .skill-pct { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); letter-spacing: 0.05em; }
+  .skill-bar {
+    height: 5px; background: var(--line); border-radius: 999px; overflow: hidden;
+    position: relative;
+  }
+  .skill-bar .fill {
+    height: 100%; background: var(--accent);
+    border-radius: 999px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .skill-bar.in-view .fill { transform: scaleX(--w); }
+
+  /* ── FOOTER ── */
+  .foot {
+    padding: 72px 56px 100px; background: var(--bg);
+  }
+  .foot-inner { max-width: 1180px; margin: 0 auto; }
+  .foot-head {
+    border-top: 1px solid var(--line);
+    padding-top: 48px; margin-bottom: 48px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px;
+    align-items: end;
+  }
+  .foot-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(44px, 4.6vw, 88px);
+    font-weight: 700; line-height: 1; letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .foot-head h2 em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .foot-head p { color: var(--ink-soft); font-size: 16px; line-height: 1.6; margin-bottom: 16px; }
+  .foot-contacts {
+    display: flex; flex-direction: column; gap: 14px;
+    border-top: 1px solid var(--line); padding-top: 48px;
+    margin-top: 32px;
+  }
+  .foot-contacts .ci {
+    display: grid; grid-template-columns: 180px 1fr;
+    gap: 8px; align-items: baseline;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .foot-contacts .ci:last-child { border-bottom: none; padding-bottom: 0; }
+  .foot-contacts .ci .lbl {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .foot-contacts .ci .val { color: var(--ink); font-size: 15px; }
+  .foot-contacts .ci .val a { color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: all 0.2s; }
+  .foot-contacts .ci .val a:hover { color: var(--accent); border-color: var(--accent); }
+  .foot-copy {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 60px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .section { padding: 64px 24px; }
+    .section-tight { padding: 48px 24px; }
+    .hero { padding: 72px 24px 56px; }
+    .academic-inner { grid-template-columns: 1fr; gap: 40px; }
+    .abilities-grid { grid-template-columns: 1fr; }
+    .ability-card, .ability-card:nth-child(2), .ability-card:last-child {
+      padding: 28px 0; border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .ability-card:last-child { border-bottom: none; }
+    .case-head { grid-template-columns: 1fr; gap: 28px; }
+    .case-step { grid-template-columns: 60px 1fr; }
+    .case-step .step-label { padding-right: 16px; }
+    .step-findings, .step-actions, .step-compare { grid-template-columns: 1fr; }
+    .results-strip { grid-template-columns: 1fr; }
+    .result-cell, .result-cell:nth-child(2), .result-cell:last-child {
+      padding: 28px 0; border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .result-cell:last-child { border-bottom: none; }
+    .tl-row { grid-template-columns: 1fr; gap: 6px; padding: 28px 0; }
+    .tl-where { padding-right: 0; }
+    .skills-grid { grid-template-columns: 1fr; gap: 40px; }
+    .foot-head { grid-template-columns: 1fr; gap: 28px; }
+    .foot-head h2 { font-size: clamp(40px, 9vw, 64px); }
+    .foot-contacts .ci { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════ NAV ════════ -->
+<nav class="nav">
+  <a href="#top" class="nav-brand">
+    <span class="zc">LZ</span>
+    <span>Lin Zhili · Portfolio</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">关于</a>
+    <a href="#capability">能力栈</a>
+    <a href="#jd-case">京东案例</a>
+    <a href="#experience">经历</a>
+    <a href="#skills">技能</a>
+    <a href="#contact" class="nav-cta">联系与合作</a>
+  </div>
+</nav>
+
+<div id="top"></div>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="kicker hero-kicker">Portfolio · 2026 · AI增长与策略产品</p>
+    <h1>把策略写进<br>自动运行的<em>系统里</em>。</h1>
+    <p class="hero-lede">
+      香港大学 ECIC 硕士（人工智能方向）。在京东零售验证了从「数据洞察 → 策略设计 → AI 落地 → 效果验证」的完整增长闭环。现在用 Codex / n8n / 自研脚本，把这套方法论变成可复用的工程系统，带到跨境出海场景里。
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="lbl">身份</span>
+        <span class="val">AI 增长与策略产品</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="lbl">学历</span>
+        <span class="val">香港大学 ECIC 硕士 · AI 方向</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="lbl">核心工具</span>
+        <span class="val">Codex · Python · n8n · GPTs</span>
+      </div>
+    </div>
+    <div style="display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="#contact" class="btn btn-primary">联系我 →</a>
+      <a href="#jd-case" class="btn btn-ghost">看京东案例</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ABOUT / ACADEMIC ════════ -->
+<section class="academic section" id="about">
+  <div class="academic-inner">
+    <div>
+      <p class="kicker">关于 · Who I am</p>
+      <h2>产品人的策略手感，<br>加上工程师的<em>落地能力</em>。</h2>
+    </div>
+    <div>
+      <p>策略手感 + 工程落地：从 RFM 分层到 Codex 自动化，从品类关联分析到 JSON 流水线，我自己写脚本、调 API、看数据、迭代系统。</p>
+      <p>已拿下一等奖，已跑通可复用系统 —— 不是在讲一个想法，是带着已经验证的产品来合作。</p>
+      <div class="highlights">
+        <div class="hl-item">
+          <div class="yr">2024 – 25</div>
+          <div class="tx">香港大学 ECIC 硕士 · 人工智能方向</div>
+        </div>
+        <div class="hl-item">
+          <div class="yr">2024</div>
+          <div class="tx">京东零售 AI 大赛一等奖 · AI 商品优化智能体</div>
+        </div>
+        <div class="hl-item">
+          <div class="yr">2025</div>
+          <div class="tx">德勤咨询 AI 流程图助手 · 5 分钟出咨询级产出</div>
+        </div>
+        <div class="hl-item">
+          <div class="yr">2025 – 26</div>
+          <div class="tx">LinkMind 独立产品从 0 到 1 · 一人交付上线</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CAPABILITY ════════ -->
+<section class="section" id="capability">
+  <div class="abilities">
+    <div class="abilities-header">
+      <span class="num-tag">01 · 三层能力栈</span>
+      <h2>方法论 → <em>工程化</em> → 产品交付<br>层层递进。</h2>
+    </div>
+    <div class="abilities-grid">
+      <div class="ability-card">
+        <div class="ac-icon">01</div>
+        <h3>策略<em>×</em>AI</h3>
+        <h4>策略 × AI 增长系统</h4>
+        <p class="sub">已验证的方法论 · 京东大赛一等奖 · 成交 +200%</p>
+        <p>从数据洞察到 AI 落地的完整增长闭环。京东验证，可迁移至跨境。</p>
+      </div>
+      <div class="ability-card">
+        <div class="ac-icon">02</div>
+        <h3>落地<em>/</em>工程</h3>
+        <h4>AI 落地工程与自动化</h4>
+        <p class="sub">可复用的系统 · Codex 自动化 · 一个人维护</p>
+        <p>用 Codex、Python、n8n 把策略变成自动运行的采集分析流水线。</p>
+      </div>
+      <div class="ability-card">
+        <div class="ac-icon">03</div>
+        <h3>0 →<em> 1</em></h3>
+        <h4>产品化思维与独立交付</h4>
+        <p class="sub">从 0 到 1 交付 · LinkMind · 德勤工具</p>
+        <p>发现痛点、设计方案、一个人把产品做出来并跑起来。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ JD CASE STUDY ════════ -->
+<section class="case section" id="jd-case">
+  <div class="case-inner">
+    <div class="case-head">
+      <div>
+        <span class="num-tag">02 · 京东零售增长案例</span>
+        <h2>不是「怎么用 AI」，<br>而是先找到<em>增长卡在哪</em>。</h2>
+      </div>
+      <div>
+        <p>京东卫浴品类具备稳定曝光，花洒、浴室柜、马桶存在天然组套关系，但关联购买率仅 <strong style="color:var(--accent)">32%</strong>。瓶颈不是没有流量，而是组合需求没有被激活。</p>
+        <p>这是一个内容优化项目，也是一个策略验证过程 —— 我先定位人群、推导策略，再用 AI 执行、用数据收尾。</p>
+      </div>
+    </div>
+
+    <!-- Step 1 : Problem -->
+    <div class="case-steps">
+      <div class="case-step">
+        <span class="step-num">STEP 01</span>
+        <div class="step-label">问题定位</div>
+        <div class="step-content">
+          <p>用户主要沿单品路径完成决策。花洒、浴室柜、马桶天然应成套购买，实际关联购买率仅 32%，增长瓶颈是组合需求未激活。</p>
+          <p><strong>我的任务：</strong>找出最值得干预的人群、价格带和商品组合，再验证场景化内容能否提升点击、客单价与成交。</p>
+        </div>
+      </div>
+
+      <div class="case-step">
+        <span class="step-num">STEP 02</span>
+        <div class="step-label">策略推导</div>
+        <div class="step-content">
+          <p>三个数据发现，导出一个增长策略：</p>
+          <div class="step-findings">
+            <div class="fd">
+              <div class="lb">01 · 对谁</div>
+              <div class="big">RFM</div>
+              <div class="de">用户分为经济型 / 品质型 / 高端型，分别匹配不同价值表达。</div>
+            </div>
+            <div class="fd">
+              <div class="lb">02 · 在哪</div>
+              <div class="big">2K–3K</div>
+              <div class="de">该价格带聚集「品质升级但预算敏感」的用户，是关键决策区间。</div>
+            </div>
+            <div class="fd">
+              <div class="lb">03 · 怎么卖</div>
+              <div class="big">32<em style="font-style:italic;font-weight:400;">%</em></div>
+              <div class="de">从单品推荐转向<strong>场景化组套推荐</strong>。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-step">
+        <span class="step-num">STEP 03</span>
+        <div class="step-label">方案 + 实验</div>
+        <div class="step-content">
+          <p>两个策略动作 + 一套验证机制：</p>
+          <div class="step-actions">
+            <div class="ac">
+              <div class="lb">策略动作 1</div>
+              <div class="ti">分层组套</div>
+              <p>针对经济型 / 品质型 / 高端型客群，设计不同价位和卖点的商品组合。</p>
+            </div>
+            <div class="ac">
+              <div class="lb">策略动作 2</div>
+              <div class="ti">场景主图</div>
+              <p>将白底图改为浴室场景化组套表达，突出整体方案而非单品参数。</p>
+            </div>
+            <div class="ac de-accent">
+              <div class="lb" style="color:var(--accent)">验证机制</div>
+              <div class="ti">A/B 测试</div>
+              <p>4 周 · 实验组 vs 对照组 · 核心指标：CTR、客单价、成交金额。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-step">
+        <span class="step-num">STEP 04</span>
+        <div class="step-label">系统沉淀与迁移</div>
+        <div class="step-content">
+          <p>带走的不是内部数据，而是一套可复用的增长链路：</p>
+          <div class="step-compare">
+            <div class="cmp">
+              <div class="lb">原始形态：依赖组织资源</div>
+              <ul>
+                <li>内部数仓提供用户与商品数据</li>
+                <li>运营团队人工选品、分层和配置</li>
+                <li>素材创意与 A/B 测试依赖多人协作</li>
+                <li>分析结果沉淀在周报和项目文档中</li>
+              </ul>
+            </div>
+            <div class="cmp de-pipeline">
+              <div class="lb lb-accent">可复用链路</div>
+              <div class="pipeline-flow">
+                <span class="pip">数据采集</span>
+                <span class="pip-sep">→</span>
+                <span class="pip">JSON 结构化</span>
+                <span class="pip-sep">→</span>
+                <span class="pip">AI 分析</span>
+                <span class="pip-sep">→</span>
+                <span class="pip">优化方案</span>
+                <span class="pip-sep">→</span>
+                <span class="pip">HTML 看板</span>
+              </div>
+            </div>
+            <div class="cmp">
+              <div class="lb lb-accent">复用形态：轻量 · 跨平台 · 单人可维护</div>
+              <ul>
+                <li>公开页面或 API 自动采集商品数据</li>
+                <li>统一 JSON Schema 归档</li>
+                <li>AI 自动生成竞争分析与 Listing 建议</li>
+                <li>HTML 看板输出核心指标和结论</li>
+                <li>单人可运行 MVP，适用于跨境竞品研究</li>
+              </ul>
+            </div>
+          </div>
+          <p style="margin-top:18px;"><strong>我的贡献：</strong>流程抽象、数据结构设计、自动化脚本、AI 分析逻辑与报告输出。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="results-strip">
+      <div class="result-cell">
+        <div class="num">+15<em>–30%</em></div>
+        <div class="cap">主图 CTR</div>
+        <div class="desc">不同商品组和素材版本的提升区间</div>
+      </div>
+      <div class="result-cell">
+        <div class="num">+71<em>%</em></div>
+        <div class="cap">客单价</div>
+        <div class="desc">关联品类组合销售后的提升</div>
+      </div>
+      <div class="result-cell">
+        <div class="num">+200<em>%</em></div>
+        <div class="cap">成交金额</div>
+        <div class="desc">分层运营、组套策略和内容优化的综合结果</div>
+      </div>
+    </div>
+    <p class="kicker-muted" style="margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:0.06em;color:var(--ink-muted);">
+      项目期自然流量提升 163%。自动化素材生产按人工投入折算，预计年节约约 5 万元。
+    </p>
+  </div>
+</section>
+
+<!-- ════════ TECH / ENGINEERING ════════ -->
+<section class="section-tight section">
+  <div class="tl">
+    <div class="tl-head">
+      <div>
+        <span class="num-tag">03 · AI 落地工程与自动化</span>
+        <h2>用 Codex、Python、n8n<br>把策略变成<em>可维护的代码</em>。</h2>
+      </div>
+      <p>策略只是开始，壁垒在于把它变成自动运行的工程系统。我会自己写脚本、调 API、搭自动化，让策略从人脑中的流程图变成团队能复用的系统。</p>
+    </div>
+    <div class="tl-list">
+      <div class="tl-row">
+        <span class="tl-year">技术栈</span>
+        <span class="tl-where">工程系统</span>
+        <div class="tl-what">
+          <span class="ti">API 优先 · RPA 兜底 ｜ JSON 解耦 · 模块化 ｜ 先跑通 · 再优化</span>
+          <span class="de">用 Codex 驱动自动化采集，用 Python 处理结构化分析，用 n8n 串起来跑成每小时 / 每天自动迭代的流水线。</span>
+          <div class="tl-tags">
+            <span class="tg">Codex</span>
+            <span class="tg">Python</span>
+            <span class="tg">n8n</span>
+            <span class="tg">HTML 看板</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <span class="tl-year">01</span>
+        <span class="tl-where">数据采集</span>
+        <div class="tl-what">
+          <span class="ti">模拟真人浏览，批量提取卡片信息</span>
+          <span class="de">用 Codex @Chrome 模拟真人浏览竞品页面，结构化提取商品卡片。</span>
+        </div>
+      </div>
+      <div class="tl-row">
+        <span class="tl-year">02</span>
+        <span class="tl-where">结构化存储</span>
+        <div class="tl-what">
+          <span class="ti">JSON Schema 归档</span>
+          <span class="de">按 title / price / rating / sales 字段归档，品类 + 日期分层。</span>
+        </div>
+      </div>
+      <div class="tl-row">
+        <span class="tl-year">03</span>
+        <span class="tl-where">分析报告</span>
+        <div class="tl-what">
+          <span class="ti">价格带 · 卖点词云 · 竞争格局</span>
+          <span class="de">AI 自动生成洞察，把原始数据变成可行动的策略建议。</span>
+        </div>
+      </div>
+      <div class="tl-row">
+        <span class="tl-year">04</span>
+        <span class="tl-where">看板输出</span>
+        <div class="tl-what">
+          <span class="ti">HTML 可视化报告 · 核心指标总览</span>
+          <span class="de">最终交付一张可独立打开的报告页，而非 PPT。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ EXPERIENCE ════════ -->
+<section class="case section" id="experience">
+  <div class="tl">
+    <div class="tl-head">
+      <div>
+        <span class="num-tag">04 · 实习与项目经历</span>
+        <h2>每一步，都是在<em>打通一个完整链路</em>。</h2>
+      </div>
+      <p>从策略分析到工程落地，从独立产品到咨询工具 —— 每一段经历都不是单点技能，而是一次从发现问题跑完上线 / 交付的闭环。</p>
+    </div>
+    <div class="tl-list">
+      <div class="tl-row">
+        <span class="tl-year">2025 – 26</span>
+        <span class="tl-where">个体独立开发者<span class="sub">LinkMind · AI 电商增长系统</span></span>
+        <div class="tl-what">
+          <span class="ti">从 0 到 1，把产品做上线。</span>
+          <span class="de">LinkMind：一个人完成产品定义、技术选型（Next.js · LangChain · Supabase · 豆包 API）、前后端开发与部署上线。支持知乎 / 小红书 / 公众号 / 等多平台链接解析。</span>
+          <span class="de">同一套 AI 增长系统从京东内部迁移为可复用的跨境链路：数据采集 → JSON 结构化 → AI 分析 → 优化方案 → HTML 看板。单人 MVP 已跑通。</span>
+          <div class="tl-tags">
+            <span class="tg">Next.js</span>
+            <span class="tg">LangChain</span>
+            <span class="tg">Supabase</span>
+            <span class="tg">豆包 API</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <span class="tl-year">2024 – 25</span>
+        <span class="tl-where">德勤咨询<span class="sub">AI 流程图助手</span></span>
+        <div class="tl-what">
+          <span class="ti">把重复劳动让给 AI，让顾问回到判断本身。</span>
+          <span class="de">基于 GPTs 搭建流程图生成工具，直接嵌套进顾问日常的工作流。将半天的工作压缩到 <strong style="color:var(--accent)">5 分钟</strong>，产出咨询级流程图。</span>
+          <span class="de">「AI 替代重复劳动」在咨询和电商都成立 —— 行业不同，底层方法论一致。</span>
+          <div class="tl-tags">
+            <span class="tg">GPTs</span>
+            <span class="tg">流程标准化</span>
+            <span class="tg">咨询提效</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <span class="tl-year">2024</span>
+        <span class="tl-where">京东零售<span class="sub">AI 大赛 · 商品优化智能体</span></span>
+        <div class="tl-what">
+          <span class="ti">一等奖 —— 不是概念，是跑在真实流量上的结果。</span>
+          <span class="de">主导一款 AI 商品优化智能体的策略设计：主图 CTR +15–30%、客单价 +71%、成交金额 +200%、项目期自然流量 +163%。</span>
+          <div class="tl-tags">
+            <span class="tg">一等奖</span>
+            <span class="tg">RFM 分层</span>
+            <span class="tg">场景主图</span>
+            <span class="tg">A/B 测试</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SKILLS ════════ -->
+<section class="skills section" id="skills">
+  <div class="skills-inner">
+    <div class="skills-head">
+      <div>
+        <span class="num-tag">05 · 能力配比</span>
+        <h2>工具是手段，<em>闭环是壁垒</em>。</h2>
+      </div>
+      <p>每一项技能都不是孤立存在，而是服务于一个更大的目标：把策略变成产品，把产品跑成系统。</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>01 · 策略与增长</h4>
+        <h3>数据洞察 → 增长策略</h3>
+        <div class="skill-group">
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">RFM 用户分层</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="fill" style="--w:0.90;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">品类关联分析</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="fill" style="--w:0.88;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">价格带与定位</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="fill" style="--w:0.85;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">A/B 测试设计</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="fill" style="--w:0.82;"></div></div></div>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>02 · AI 工程与自动化</h4>
+        <h3>跑得通 → 跑得动</h3>
+        <div class="skill-group">
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">Codex / GPTs 工程</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="fill" style="--w:0.90;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">Python 数据脚本</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="fill" style="--w:0.85;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">n8n / 自动化编排</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="fill" style="--w:0.80;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">JSON Schema / API 设计</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="fill" style="--w:0.82;"></div></div></div>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>03 · 产品与前端</h4>
+        <h3>从 0 到 1 交付</h3>
+        <div class="skill-group">
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">产品定义与方案</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="fill" style="--w:0.88;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">Next.js / React</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="fill" style="--w:0.78;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">LangChain / RAG</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="fill" style="--w:0.80;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">部署 · Vercel / Supabase</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="fill" style="--w:0.78;"></div></div></div>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>04 · 研究与学习</h4>
+        <h3>从理论中抽出方法论</h3>
+        <div class="skill-group">
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">机器学习基础</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="fill" style="--w:0.82;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">NLP / 大模型应用</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="fill" style="--w:0.85;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">数据驱动决策</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="fill" style="--w:0.88;"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span class="skill-name">快速调研与迁移</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="fill" style="--w:0.90;"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ AI Products Demo ════════ -->
+<section class="section" id="contact">
+  <div class="abilities">
+    <div class="abilities-header">
+      <span class="num-tag">06 · AI 交互产品尝试</span>
+      <h2>我做出来的<em>小东西</em>。</h2>
+    </div>
+    <div class="abilities-grid">
+      <div class="ability-card">
+        <div class="ac-icon">L</div>
+        <h3>LinkMind</h3>
+        <h4>独立 AI 产品 · 从 0 到 1</h4>
+        <p class="sub">Next.js · LangChain · Supabase · 豆包 API</p>
+        <p>粘贴链接 → AI 解析 → 结构化存储 → 追问。信息过载时代，让收藏的内容真正被找到、记住、用得上。</p>
+      </div>
+      <div class="ability-card">
+        <div class="ac-icon">D</div>
+        <h3>德勤流程助手</h3>
+        <h4>GPTs 生成工具</h4>
+        <p class="sub">流程标准化 + AI 加速</p>
+        <p>半天 → 5 分钟，产出咨询级流程图。工具嵌入日常工作流，让顾问回到判断本身。</p>
+      </div>
+      <div class="ability-card">
+        <div class="ac-icon">C</div>
+        <h3>竞品洞察自动化</h3>
+        <h4>从采集到 HTML 看板</h4>
+        <p class="sub">Codex · Python · JSON · 看板</p>
+        <p>采集 → JSON 归档 → AI 分析 → 价格带 · 卖点词云 · 输出的完整闭环，一个人跑。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<section class="foot">
+  <div class="foot-inner">
+    <div class="foot-head">
+      <div>
+        <span class="num-tag" style="display:block;margin-bottom:18px;">07 · 联系与合作</span>
+        <h2>感谢您的时间，<br>期待与您<em>交流</em>。</h2>
+      </div>
+      <div>
+        <p>如果您也在做 AI 增长系统、自动化工程、或产品从 0 到 1 的事，我很乐意和您聊聊 —— 电商、跨境、咨询、独立产品，都欢迎。</p>
+      </div>
+    </div>
+
+    <div class="foot-contacts">
+      <div class="ci">
+        <span class="lbl">邮件</span>
+        <span class="val"><a href="mailto:zhillin0220@163.com">zhillin0220@163.com</a></span>
+      </div>
+      <div class="ci">
+        <span class="lbl">Portfolio</span>
+        <span class="val"><a href="https://lin-zhili-portfolio.vercel.app/" target="_blank" rel="noopener">lin-zhili-portfolio.vercel.app →</a></span>
+      </div>
+      <div class="ci">
+        <span class="lbl">GitHub</span>
+        <span class="val"><a href="https://github.com/lzllzllzllzllzl" target="_blank" rel="noopener">github.com/lzllzllzllzllzl →</a></span>
+      </div>
+      <div class="ci">
+        <span class="lbl">经历</span>
+        <span class="val">香港大学 ECIC 硕士 · 京东零售 · 德勤咨询 · LinkMind</span>
+      </div>
+    </div>
+
+    <div class="foot-copy">
+      <span>© 2026 林至立 · AI增长与策略产品</span>
+      <span>Portfolio · Built with care</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Scroll-triggered skill bar animations
+  const bars = document.querySelectorAll('.skill-bar');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    bars.forEach(b => io.observe(b));
+  } else {
+    bars.forEach(b => b.classList.add('in-view'));
+  }
+</script>
+
+</body>
+</html>
